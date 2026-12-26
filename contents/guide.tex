@@ -1,0 +1,37 @@
+% !TeX root = ../main.tex
+\chapter{项目结构与基本使用方法}
+
+首次使用时，先编译一次完整示例，确认封面、目录和参考文献都能生成。
+保留这份结果，后续修改时可用来对照页码和版式。
+
+\section{从哪里开始修改}
+
+在编辑器中打开包含 \texttt{main.tex} 的整个文件夹。入口文件按阅读顺序
+用 \verb|\input| 载入各章。章节编号由载入顺序决定，与文件名中的数字无关。
+
+\begin{description}
+  \item[论文信息] 在 \texttt{setup.tex} 中查找 \verb|\ahjzusetup|。
+  将中英文题名和副标题分别填入对应字段，保留花括号与字段间的逗号。
+  \item[正文与图片] 在 \texttt{contents/} 中分章写作，将图片放入
+  \texttt{figures/}。图表的排版代码见下一章。
+  \item[参考文献] 在 \texttt{refs.bib} 中维护条目。正文用 \verb|\cite{键名}|
+  引用，文献序号由编译程序生成。
+  \item[全局版式] 页边距、标题和封面由 \texttt{ahjzuthesis.cls} 统一设置。
+  日常写作只需修改论文信息与章节内容。
+\end{description}
+
+\section{编译与检查}
+
+在项目根目录运行 \verb|latexmk -xelatex main.tex|。Windows 用户也可双击
+\texttt{Compile.bat}。编译完成后打开 \texttt{main.pdf}，点击目录中的图录和
+表录，检查跳转位置。若引用显示问号，先核对引用键，再检查
+\texttt{main.log} 和 \texttt{main.blg} 中的报错。
+
+\section{换成自己的章节}
+
+在 \texttt{contents/} 下新建 \texttt{method.tex}，用 \verb|\chapter| 写章名，
+用 \verb|\section| 写节名。在入口文件中找到本章的载入命令，
+将其中的 \texttt{guide} 换成 \texttt{method}，再移除载入 \texttt{ch2} 的一行。
+
+正式写作时删去 \verb|\nocite{*}|，使文末仅列出引用过的文献。
+重新编译后核对摘要统计、目录页码和附录位置。

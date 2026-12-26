@@ -1,0 +1,74 @@
+% !TeX encoding = UTF-8
+% !TeX TS-program = xelatex
+
+% 载入安徽建筑大学学位论文模板
+% 当前模板面向学术型硕士
+\documentclass[master]{ahjzuthesis}
+
+% 论文基本配置、宏包加载
+\input{setup}
+
+\begin{document}
+
+%--------------------------------------------------------------
+% 封面、题名页、答辩页、声明与授权书
+%--------------------------------------------------------------
+\hypersetup{pageanchor=false}
+\makecover
+\maketitlepage
+\committeepage
+\copyrightpage
+
+%--------------------------------------------------------------
+% 前置部分（罗马数字页码，左侧校名页眉）
+%--------------------------------------------------------------
+\frontmatter
+\hypersetup{pageanchor=true}
+
+% 摘要
+\input{contents/abstract}
+
+% 目录
+\clearpage
+\tableofcontents
+\clearpage
+\listoffigures
+\clearpage
+\listoftables
+
+%--------------------------------------------------------------
+% 正文部分（阿拉伯数字页码，带页眉）
+%--------------------------------------------------------------
+\mainmatter
+
+\input{contents/ch1}
+% 正式写作时可移除以下指南和排版示例
+\input{contents/guide}
+\input{contents/ch2}
+\input{contents/ch3}
+\input{contents/conclusion}
+
+% 参考文献
+\nocite{*}% 模板演示：罗列 refs.bib 中全部文献，展示各类著录格式；正式写作时删除本行
+\printbibliography[heading=bibintoc]
+
+%--------------------------------------------------------------
+% 结尾部分
+%--------------------------------------------------------------
+\backmatter
+
+% 致谢
+\input{contents/acknowledgements}
+
+% 作者简介及读研期间主要科研成果
+\input{contents/achievements}
+
+% 附录置于全文最后
+\appendix
+\makeatletter
+\@mainmattertrue
+\makeatother
+\captionsetup{list=no}
+\input{contents/appendix}
+
+\end{document}

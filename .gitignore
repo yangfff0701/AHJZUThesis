@@ -1,0 +1,30 @@
+# LaTeX 编译中间文件
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.lof
+*.log
+*.lot
+*.out
+*.run.xml
+*.synctex.gz
+*.toc
+*.xdv
+*.loa
+*.cnt
+*.nav
+*.snm
+*.vrb
+
+# 仅忽略编译成品和个人签字材料，保留作为插图的 PDF
+/main.pdf
+/scans/
+/tmp/
+
+# 编辑器/系统文件
+.vscode/
+*.bak
+*~

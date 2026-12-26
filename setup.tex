@@ -1,0 +1,102 @@
+% !TEX root = ./main.tex
+
+%----------------------------------------------------------------------
+% 论文基本信息
+%----------------------------------------------------------------------
+\ahjzusetup{
+  info = {
+    % 题名（中英文）
+    zh-title          = {建大中文提名},
+    zh-subtitle       = {中文副标题},
+    en-title          = {English Title of the Thesis},
+    en-subtitle       = {English Subtitle of the Thesis},
+    % 关键词（中文用分号隔开，英文用半角逗号隔开）
+    zh-keywords       = {关键词一；关键词二；关键词三},
+    en-keywords       = {keyword1, keyword2, keyword3},
+    % 封面信息
+    classification    = {TP311},
+    % secret-level    = {公开},           % 默认即为“公开”
+    unit-code         = {10878},
+    student-id        = {2026000000},
+    zh-degree         = {工学硕士},
+    zh-discipline     = {计算机科学与技术},
+    zh-subdiscipline  = {计算机应用技术},
+    zh-author         = {张三},
+    en-author         = {Zhang San},
+    zh-supervisor     = {李四 教授},
+    en-supervisor     = {Prof.\ Li Si},
+    date              = {2026 年 6 月},
+  },
+}
+
+%----------------------------------------------------------------------
+% 参考文献：GB/T 7714-2015，Biber 后端
+%----------------------------------------------------------------------
+\usepackage[backend=biber, style=gb7714-2015, gbalign=left]{biblatex}
+% 文献表五号宋体，左对齐且不拉伸字间距
+\renewcommand{\bibfont}{\zihao{5}\songti\raggedright\setlength{\baselineskip}{16pt}}
+\setlength{\bibhang}{0pt}
+% 文献条目间距
+\setlength{\bibitemsep}{3bp plus 1pt}
+% 统计参考文献条数（用于摘要页统计行）
+\makeatletter
+\AtEveryBibitem{\global\advance\ahjzu@refc by 1\relax}
+\makeatother
+\addbibresource{refs.bib}
+
+%----------------------------------------------------------------------
+% 脚注
+%----------------------------------------------------------------------
+\usepackage[perpage, bottom, hang]{footmisc}
+
+%----------------------------------------------------------------------
+% 代码环境
+%----------------------------------------------------------------------
+\lstdefinestyle{ahjzucode}{%
+  aboveskip         = \medskipamount,
+  belowskip         = \medskipamount,
+  basicstyle        = \ttfamily\zihao{-5}\setlength{\baselineskip}{12pt},
+  commentstyle      = \slshape\color{black!60},
+  stringstyle       = \color{green!40!black},
+  keywordstyle      = \bfseries\color{blue!50!black},
+  extendedchars     = false,
+  upquote           = true,
+  tabsize           = 2,
+  showstringspaces  = false,
+  xleftmargin       = 1em,
+  xrightmargin      = 1em,
+  breaklines        = false,
+  framexleftmargin  = 1em,
+  framexrightmargin = 1em,
+  backgroundcolor   = \color{gray!10},
+  columns           = flexible,
+  keepspaces        = true,
+}
+\lstnewenvironment{codeblock}[1][]{\lstset{style=ahjzucode,#1}}{}
+
+%----------------------------------------------------------------------
+% 直立体数学符号
+%----------------------------------------------------------------------
+\providecommand{\dd}{\mathop{}\!\mathrm{d}}
+\providecommand{\ee}{\mathrm{e}}
+\providecommand{\ii}{\mathrm{i}}
+\providecommand{\jj}{\mathrm{j}}
+
+%----------------------------------------------------------------------
+% hyperref 最后加载
+%----------------------------------------------------------------------
+\usepackage{hyperref}
+\hypersetup{
+  hidelinks,
+  bookmarksnumbered = true,
+  bookmarksopen     = true,
+  pdftitle          = {\ahjzuzhtitle},
+  pdfauthor         = {\ahjzuauthor},
+}
+
+% E-mail
+\providecommand{\email}[1]{\href{mailto:#1}{\nolinkurl{#1}}}
+
+% 文档中引用宏名
+\DeclareRobustCommand\cs[1]{\texttt{\char`\\#1}}
+\providecommand\pkg[1]{{\sffamily#1}}

@@ -1,0 +1,105 @@
+% !TeX root = ../main.tex
+表~\ref{tab:grouped} 用跨行和跨列单元格组织两级表头。
+表~\ref{tab:plots} 演示跨页重复表头，表~\ref{tab:wide} 演示横向排版。
+以下数据均为模拟值。
+\begin{table}[!htbp]
+  \centering
+  \caption{分区用地面积对比}\label{tab:grouped}
+  \begin{tabularx}{\linewidth}{*{7}{Y}}
+    \toprule
+    \multirow{2}{*}{分区} & \multicolumn{3}{c}{期初} & \multicolumn{3}{c}{期末}\\
+    \cmidrule(lr){2-4}\cmidrule(lr){5-7}
+    & 林地 & 耕地 & 水域 & 林地 & 耕地 & 水域\\
+    \midrule
+    东区 & 40 & 40 & 20 & 42 & 38 & 20\\
+    西区 & 45 & 40 & 15 & 50 & 35 & 15\\
+    南区 & 36 & 36 & 28 & 38 & 32 & 30\\
+    北区 & 39 & 49 & 12 & 45 & 43 & 12\\
+    \bottomrule
+  \end{tabularx}
+  \ahjzutablenote{面积单位为公顷}
+  \ahjzutablesource{作者整理}
+\end{table}
+\FloatBarrier
+
+% 四列各占四分之一版芯，扣除单元格两侧留白。
+\begingroup
+\newcommand{\plothead}{\toprule 样地编号 & 林地 & 耕地 & 水域\\\midrule}
+\begin{longtable}{*{4}{>{\centering\arraybackslash}p{\dimexpr\linewidth/4-2\tabcolsep\relax}}}
+  \caption{样地用地面积明细}\label{tab:plots}\\
+  \plothead
+  \endfirsthead
+  \multicolumn{4}{c}{\heiti 续表~\thetable\quad 样地用地面积明细}\\
+  \plothead
+  \endhead
+  \bottomrule
+  \multicolumn{4}{r}{\zihao{-5}接下页}\\
+  \endfoot
+  \bottomrule
+  \multicolumn{4}{c}{\heiti 注:面积单位为公顷}\\
+  \multicolumn{4}{@{}l}{\zihao{-5}\songti (数据来源:作者整理)}\\
+  \endlastfoot
+  P01 & 30 & 60 & 10 \\
+  P02 & 37 & 50 & 13 \\
+  P03 & 44 & 40 & 16 \\
+  P04 & 30 & 51 & 19 \\
+  P05 & 37 & 41 & 22 \\
+  P06 & 44 & 31 & 25 \\
+  P07 & 30 & 58 & 12 \\
+  P08 & 37 & 48 & 15 \\
+  P09 & 44 & 38 & 18 \\
+  P10 & 30 & 49 & 21 \\
+  P11 & 37 & 39 & 24 \\
+  P12 & 44 & 45 & 11 \\
+  P13 & 30 & 56 & 14 \\
+  P14 & 37 & 46 & 17 \\
+  P15 & 44 & 36 & 20 \\
+  P16 & 30 & 47 & 23 \\
+  P17 & 37 & 53 & 10 \\
+  P18 & 44 & 43 & 13 \\
+  P19 & 30 & 54 & 16 \\
+  P20 & 37 & 44 & 19 \\
+  P21 & 44 & 34 & 22 \\
+  P22 & 30 & 45 & 25 \\
+  P23 & 37 & 51 & 12 \\
+  P24 & 44 & 41 & 15 \\
+  P25 & 30 & 52 & 18 \\
+  P26 & 37 & 42 & 21 \\
+  P27 & 44 & 32 & 24 \\
+  P28 & 30 & 59 & 11 \\
+  P29 & 37 & 49 & 14 \\
+  P30 & 44 & 39 & 17 \\
+  P31 & 30 & 50 & 20 \\
+  P32 & 37 & 40 & 23 \\
+  P33 & 44 & 46 & 10 \\
+  P34 & 30 & 57 & 13 \\
+  P35 & 37 & 47 & 16 \\
+  P36 & 44 & 37 & 19 \\
+  P37 & 30 & 48 & 22 \\
+  P38 & 37 & 38 & 25 \\
+  P39 & 44 & 44 & 12 \\
+  P40 & 30 & 55 & 15 \\
+\end{longtable}
+\endgroup
+
+\begin{landscape}
+\begin{table}[!htbp]
+  \centering
+  \caption{分区用地面积的季度变化}\label{tab:wide}
+  \begin{tabularx}{\linewidth}{*{13}{Y}}
+    \toprule
+    \multirow{2}{*}{分区} & \multicolumn{3}{c}{第一季度} & \multicolumn{3}{c}{第二季度}
+    & \multicolumn{3}{c}{第三季度} & \multicolumn{3}{c}{第四季度}\\
+    \cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}\cmidrule(lr){11-13}
+    & 林地 & 耕地 & 水域 & 林地 & 耕地 & 水域 & 林地 & 耕地 & 水域 & 林地 & 耕地 & 水域\\
+    \midrule
+    东区 &40&40&20&41&39&20&41&38&21&42&38&20\\
+    西区 &45&40&15&46&39&15&48&38&14&50&35&15\\
+    南区 &36&36&28&37&35&28&37&34&29&38&32&30\\
+    北区 &39&49&12&41&47&12&44&44&12&45&43&12\\
+    \bottomrule
+  \end{tabularx}
+  \ahjzutablenote{每季度末统计一次，面积单位为公顷}
+  \ahjzutablesource{作者整理}
+\end{table}
+\end{landscape}
