@@ -1,14 +1,17 @@
 # AHJZUThesis v0.4
 
 安徽建筑大学学术型硕士学位论文 LaTeX 模板，基于 ctexbook，工程组织参考 SJTUThesis。个人维护的非官方模板，提交前请核对[研究生院撰写要求](https://www.ahjzu.edu.cn/yjsc/12961/list.htm)。
+这是我个人和ai制作的非官方自用论文模板，理论上全部交给ai让他把你论文塞进去就行了，模板基于2026年的学院官网论文要求，使用的时候务必以最新学院要求和导师为准。
+做这个的目的是减少花在学位论文格式的时间的同时保证格式准确性，这也是选择latex作为编译器的原因，纯代码的论文可以让ai一眼盯真。理想效果是改论文内容的同时格式就调好了。
+*按现在ai发展速度可能半年后都不用下这个项目，一个对话就给你现场搓出来了*
 
 [下载完整项目](https://github.com/yangfff0701/AHJZUThesis/archive/refs/heads/main.zip) · [项目使用指南](contents/guide.tex) · [AI 配置指南](AGENTS.md)
 
 ## 快速开始
 
-1. 安装 TeX Live（已在 Windows 和 TeX Live 2026 下测试）。模板使用宋体、黑体、仿宋、楷体和 Times New Roman。[Overleaf](https://www.overleaf.com/) 和其他系统需另行解决字体依赖，尚未验证。
-2. 解压整个项目，双击 Compile.bat 或在根目录运行 `latexmk -xelatex main.tex`。打开 main.pdf，第二章是使用指南，第三章是排版示例。
-3. 修改 [setup.tex](setup.tex)，在 contents/ 撰写各章。正式写作时按需移除 main.tex 中载入 guide 和 ch2 的两行，再次编译。
+1. 安装 TeX Live（已在 Windows 10 和 TeX Live 2026 下测试）。模板使用宋体、黑体、仿宋、楷体和 Times New Roman。[Overleaf](https://www.overleaf.com/)。
+2. 解压整个项目，双击 Compile.bat 或在根目录运行 `latexmk -xelatex main.tex`。这一步不行99%是没有使用xelatex配置项目的原因，让ai给你vscode配置一下。打开 main.pdf，第二章是使用指南，第三章是排版示例。
+3. 修改 [setup.tex](setup.tex)，在 contents/ 撰写各章。正式写作时按需移除 main.tex 中载入 guide 和 ch2 的两行，再次编译。理论上不用写这么多.tex,但是ai觉得这样ok。
 4. 如需 AI 协助，可直接发送以下提示。
 
 > 请先读项目根目录 AGENTS.md 和 README.md，检查编译环境并试编译。列出需要我提供的论文信息，保留未填写的占位符。修改后核对封面、目录和文献引用，未经确认不要上传我的论文。
@@ -137,4 +140,4 @@ latexmk -xelatex main.tex
   签字后的扫描件放到 `scans/`，并将对应页改为插入扫描件。
 - 当前仅支持学术型硕士。图录、表录在目录之后，附录在全文最后。
 
-后续计划包括盲审模式。当前版本分享前请手动检查个人信息。
+后续计划包括zetero的导入教学，盲审？
